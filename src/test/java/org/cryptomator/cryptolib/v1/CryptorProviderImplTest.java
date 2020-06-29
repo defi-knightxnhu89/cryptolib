@@ -48,12 +48,12 @@ public class CryptorProviderImplTest {
 		Assertions.assertArrayEquals(rawKey, cryptor.getRawKey());
 	}
 
-	static Stream<Arguments> create64RandomBytes() {
+	static Stream<byte[]> create64RandomBytes() {
 		Random rnd = new Random(42l);
 		return Stream.generate(() -> {
 			byte[] bytes = new byte[64];
 			rnd.nextBytes(bytes);
-			return Arguments.of(bytes);
+			return bytes;
 		}).limit(10);
 	}
 
