@@ -11,6 +11,7 @@ package org.cryptomator.cryptolib.v1;
 import com.google.common.io.BaseEncoding;
 import org.cryptomator.cryptolib.api.AuthenticationFailedException;
 import org.cryptomator.cryptolib.api.FileHeader;
+import org.cryptomator.cryptolib.common.SecureRandomMock;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,7 +63,7 @@ public class FileHeaderCryptorImplTest {
 
 	@Test
 	@SuppressWarnings("deprecation")
-	public void testDecryption() throws AEADBadTagException {
+	public void testDecryption() {
 		byte[] ciphertext = BaseEncoding.base64().decode("AAAAAAAAAAAAAAAAAAAAACNqP4ddv3Z2rUiiFJKEIIdTD4r7x0U2ualjtPHEy3OLzqdAPU1ga24VjC86+zlHN49BfMdzvHF3f9EE0LSnRLSsu6ps3IRcJg==");
 		FileHeader header = headerCryptor.decryptHeader(ByteBuffer.wrap(ciphertext));
 		Assertions.assertEquals(header.getFilesize(), -1l);
@@ -78,7 +79,7 @@ public class FileHeaderCryptorImplTest {
 	}
 
 	@Test
-	public void testDecryptionWithInvalidMac1() throws AEADBadTagException {
+	public void testDecryptionWithInvalidMac1() {
 		byte[] ciphertext = BaseEncoding.base64().decode("AAAAAAAAAAAAAAAAAAAAANyVwHiiQImjrUiiFJKEIIdTD4r7x0U2ualjtPHEy3OLzqdAPU1ga26lJzstK9RUv1hj5zDC4wC9FgMfoVE1mD0HnuENuYXkJa==");
 
 		Assertions.assertThrows(AuthenticationFailedException.class, () -> {
@@ -87,7 +88,7 @@ public class FileHeaderCryptorImplTest {
 	}
 
 	@Test
-	public void testDecryptionWithInvalidMac2() throws AEADBadTagException {
+	public void testDecryptionWithInvalidMac2() {
 		byte[] ciphertext = BaseEncoding.base64().decode("aAAAAAAAAAAAAAAAAAAAANyVwHiiQImjrUiiFJKEIIdTD4r7x0U2ualjtPHEy3OLzqdAPU1ga26lJzstK9RUv1hj5zDC4wC9FgMfoVE1mD0HnuENuYXkJA==");
 
 		Assertions.assertThrows(AuthenticationFailedException.class, () -> {

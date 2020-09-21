@@ -11,6 +11,7 @@ package org.cryptomator.cryptolib.v1;
 import org.cryptomator.cryptolib.api.InvalidPassphraseException;
 import org.cryptomator.cryptolib.api.KeyFile;
 import org.cryptomator.cryptolib.api.UnsupportedVaultFormatException;
+import org.cryptomator.cryptolib.common.SecureRandomMock;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -47,12 +48,12 @@ public class CryptorProviderImplTest {
 		Assertions.assertArrayEquals(rawKey, cryptor.getRawKey());
 	}
 
-	static Stream<Arguments> create64RandomBytes() {
+	static Stream<byte[]> create64RandomBytes() {
 		Random rnd = new Random(42l);
 		return Stream.generate(() -> {
 			byte[] bytes = new byte[64];
 			rnd.nextBytes(bytes);
-			return Arguments.of(bytes);
+			return bytes;
 		}).limit(10);
 	}
 
